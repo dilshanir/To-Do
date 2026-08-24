@@ -27,18 +27,30 @@ class TaskTile extends StatelessWidget {
         color: Theme.of(context).colorScheme.error,
         child: const Icon(Icons.delete, color: Colors.white),
       ),
-      child: ListTile(
-        leading: Checkbox(value: task.isDone, onChanged: onToggle),
-        title: Text(
-          task.title,
-          style: TextStyle(
-            decoration: task.isDone ? TextDecoration.lineThrough : null,
-            color: task.isDone ? Colors.grey : null,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Card(
+          child: ListTile(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            leading: Checkbox(
+              value: task.isDone,
+              onChanged: onToggle,
+            ),
+            title: Text(
+              task.title,
+              style: TextStyle(
+                decoration:
+                    task.isDone ? TextDecoration.lineThrough : null,
+                color: task.isDone ? Colors.grey[500] : null,
+              ),
+            ),
+            trailing: IconButton(
+              icon: const Icon(Icons.delete_outline),
+              onPressed: onDelete,
+            ),
           ),
-        ),
-        trailing: IconButton(
-          icon: const Icon(Icons.delete_outline),
-          onPressed: onDelete,
         ),
       ),
     );

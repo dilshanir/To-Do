@@ -15,11 +15,17 @@ class _HomeScreenState extends State<HomeScreen> {
   final _controller = TextEditingController();
   List<Task> _tasks = [];
   bool _loading = true;
+  bool _inputHasText = false;
 
   @override
   void initState() {
     super.initState();
     _load();
+    _controller.addListener(() {
+      setState(() {
+        _inputHasText = _controller.text.trim().isNotEmpty;
+      });
+    });
   }
 
   @override
@@ -73,28 +79,39 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My Tasks')),
+      appBar: AppBar(
+        title: const Text('My Tasks'),
+        elevation: 0,
+      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.all(12),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+                  color: Theme.of(context).colorScheme.surface,
                   child: Row(
                     children: [
                       Expanded(
                         child: TextField(
                           controller: _controller,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             hintText: 'Add a task…',
-                            border: OutlineInputBorder(),
+                            hintStyle: TextStyle(
+                              color: Colors.grey[400],
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            contentPadding:
+                                const EdgeInsets.symmetric(horizontal: 16),
                           ),
                           onSubmitted: (_) => _addTask(),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 12),
                       ElevatedButton(
-                        onPressed: _addTask,
+                        onPressed: _inputHasText ? _addTask : null,
                         child: const Text('Add'),
                       ),
                     ],
@@ -102,13 +119,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 Expanded(
                   child: _tasks.isEmpty
-                      ? const Center(
+                      ? Center(
                           child: Text(
                             'No tasks yet — add your first one above',
-                            style: TextStyle(color: Colors.grey),
+                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                  color: Colors.grey[500],
+                                ),
                           ),
                         )
                       : ListView.builder(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
                           itemCount: _tasks.length,
                           itemBuilder: (context, index) {
                             final task = _tasks[index];

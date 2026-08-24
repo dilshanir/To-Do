@@ -39,10 +39,10 @@ Each milestone builds on the last. Don't start a day's work until the previous d
 **Done when:** the MVP feature list in `concept.md` is fully satisfied.
 
 ## Milestone 5 — Day 5: Polish
-- [ ] Set the app name and a simple launcher icon
-- [ ] Apply the visual polish from `design.md` (spacing, accent color, empty-state wording)
-- [ ] Handle the empty-title edge case (Add does nothing / button disabled on blank input)
-- [ ] Commit: "polish UI and edge cases"
+- [x] Set the app name and a simple launcher icon
+- [x] Apply the visual polish from `design.md` (spacing, accent color, empty-state wording)
+- [x] Handle the empty-title edge case (Add does nothing / button disabled on blank input)
+- [x] Commit: "polish UI and edge cases"
 
 **Done when:** the app feels finished, not just functional.
 
