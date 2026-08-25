@@ -130,7 +130,7 @@ class _TaskSheetState extends State<_TaskSheet> {
                 onSubmitted: (_) => _save(),
               ),
               const SizedBox(height: 22),
-              _Label('Category'),
+              const _Label('Category'),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -145,7 +145,7 @@ class _TaskSheetState extends State<_TaskSheet> {
                 ],
               ),
               const SizedBox(height: 22),
-              _Label('Due date'),
+              const _Label('Due date'),
               const SizedBox(height: 10),
               Row(
                 children: [

@@ -22,13 +22,13 @@ class EmptyState extends StatelessWidget {
         subtitle = 'Tap + to add your first task';
 
   /// A category filter matched nothing.
-  EmptyState.noneInCategory(String category, {super.key})
+  const EmptyState.noneInCategory(String category, {super.key})
       : icon = Icons.filter_list_off,
         title = 'No tasks in $category',
         subtitle = 'Try another category, or add one here';
 
   /// A search matched nothing.
-  EmptyState.noSearchResults(String query, {super.key})
+  const EmptyState.noSearchResults(String query, {super.key})
       : icon = Icons.search_off,
         title = 'No matches',
         subtitle = 'Nothing found for "$query"';

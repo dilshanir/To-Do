@@ -1,8 +1,8 @@
-/// Tiny date helpers.
-///
-/// Deliberately hand-written instead of pulling in the `intl` package —
-/// intl's version is pinned by flutter_localizations and is a common source
-/// of "version solving failed" errors for a project this small.
+// Tiny date helpers.
+//
+// Deliberately hand-written instead of pulling in the `intl` package —
+// intl's version is pinned by flutter_localizations and is a common source
+// of "version solving failed" errors for a project this small.
 
 const List<String> _monthNames = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
