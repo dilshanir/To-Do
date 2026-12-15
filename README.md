@@ -1,173 +1,99 @@
-# 📝 My Tasks
+# My Tasks
 
-**A clean, simple to-do list app for Android.**
-It works completely offline, and your tasks are saved on your phone only.
+A simple to-do list app for Android. It works offline, needs no account, and keeps your tasks on your phone.
 
-[![Download APK](https://img.shields.io/badge/Download-APK-6366F1?style=for-the-badge&logo=android&logoColor=white)](https://github.com/dilshanir/To-Do/releases/latest/download/MyTasks.apk)
-[![Latest release](https://img.shields.io/badge/Version-2.0-0EA5E9?style=for-the-badge)](https://github.com/dilshanir/To-Do/releases/latest)
-![Platform](https://img.shields.io/badge/Platform-Android-10B981?style=for-the-badge&logo=android&logoColor=white)
-![Built with Flutter](https://img.shields.io/badge/Built%20with-Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+## Download
 
----
+Get the latest APK here: [MyTasks.apk](https://github.com/dilshanir/To-Do/releases/latest/download/MyTasks.apk), or grab it from the [Releases page](https://github.com/dilshanir/To-Do/releases/latest) under Assets.
 
-## 📑 Contents
+To install it:
 
-1. [Download & install](#%EF%B8%8F-download--install)
-2. [Features](#-features)
-3. [How to use](#-how-to-use)
-4. [Build it yourself (developers)](#%EF%B8%8F-build-it-yourself-developers)
-5. [Release a new version](#-release-a-new-version)
-6. [Project structure](#-project-structure)
-7. [Project documents](#-project-documents)
+1. Open the link on your phone, or copy the .apk file over from your computer.
+2. Tap `MyTasks.apk`.
+3. If Android asks, allow "Install unknown apps" for your browser or file manager. You only have to do this once, since the app isn't on the Play Store.
+4. Tap Install, then Open.
 
----
+It's Android only. There's no iPhone version.
 
-## ⬇️ Download & install
+If you get an "App not installed" error, there's probably an older copy of the app on the phone that was signed differently. Uninstall it and try again. Uninstalling wipes the tasks stored in that old copy, so write down anything you need first.
 
-> **👉 [Download MyTasks.apk](https://github.com/dilshanir/To-Do/releases/latest/download/MyTasks.apk)**
->
-> or open the [Releases page](https://github.com/dilshanir/To-Do/releases/latest) and tap **MyTasks.apk** under **Assets**.
+## What it does
 
-**Install on your Android phone in 4 steps:**
+- Add and edit tasks in a pop-up sheet
+- Set a due date; overdue tasks get highlighted
+- Put tasks in Personal, Work, Study or Other, each with its own colour
+- Filter by category or search by name
+- See how many tasks you've finished on the progress bar
+- Swipe to delete, with Undo if you change your mind
+- Pick a light, dark or system theme
 
-| Step | What to do |
-|:---:|---|
-| 1 | Open the download link above **on your phone** (or copy the `.apk` file to your phone). |
-| 2 | Tap the downloaded **MyTasks.apk** file. |
-| 3 | If Android asks, allow **"Install unknown apps"** for your browser or file manager. This is needed once, because the app is not from the Play Store. |
-| 4 | Tap **Install**, then **Open**. Done ✅ |
+## Using it
 
-> [!NOTE]
-> **Android only.** There is no iPhone version.
+Tap **+** to add a task, and tap a task to edit it. Tick the checkbox to mark it done (tap again to undo). Swipe left to delete. Tap a category chip to see just that category, or **All** to see everything. The search box finds tasks by name, and the icon at the top switches between light, dark and auto.
 
-> [!WARNING]
-> **"App not installed" error?** This happens when an older copy of the app, signed differently, is already on the phone.
-> Uninstall the old **My Tasks** app first, then install again.
-> Uninstalling **deletes the tasks saved in that old copy**, so note down anything important first.
+There's no Save button. Changes are saved as you make them.
 
----
+## Building from source
 
-## ✨ Features
-
-| | Feature | What it does |
-|:---:|---|---|
-| ➕ | **Add & edit tasks** | Add or edit a task in a simple pop-up sheet. |
-| 📅 | **Due dates** | Give a task a date. Overdue tasks are highlighted. |
-| 🏷️ | **Categories** | Personal, Work, Study or Other, each with its own colour. |
-| 🔎 | **Filter & search** | Filter by category with one tap, or search by task name. |
-| 📊 | **Progress bar** | See how many of your tasks are done. |
-| 🗑️ | **Swipe to delete + Undo** | Deleted something by mistake? Tap **Undo**. |
-| 🌗 | **Light, dark or system theme** | Switch the look from the theme button at the top. |
-| 📴 | **Works offline** | No internet, no account, no sign-up. Tasks are saved on the phone. |
-
----
-
-## 📱 How to use
-
-| I want to… | Do this |
-|---|---|
-| Add a task | Tap the **+** button. |
-| Edit a task | Tap the task. |
-| Mark a task done | Tap its **checkbox**. Tap again to undo. |
-| Delete a task | **Swipe the task to the left.** Tap **Undo** if it was a mistake. |
-| See one category only | Tap a category chip (Personal, Work, Study, Other). Tap **All** to see everything. |
-| Find a task | Use **Search tasks**. |
-| Change light/dark mode | Tap the theme icon at the top (☀️ / 🌙 / auto). |
-
-There is no **Save** button. Every change is saved automatically.
-
----
-
-## 🛠️ Build it yourself (developers)
-
-**You need:** [Flutter](https://docs.flutter.dev/get-started/install) (stable channel), Java 17, and the Android SDK (comes with Android Studio).
-Run `flutter doctor` and fix anything it flags before you continue.
+You'll need [Flutter](https://docs.flutter.dev/get-started/install) (stable channel), Java 17 and the Android SDK, which comes with Android Studio. Run `flutter doctor` first and fix whatever it flags.
 
 ```bash
-# 1. Get the code
 git clone https://github.com/dilshanir/To-Do.git
 cd To-Do
-
-# 2. Install packages
 flutter pub get
-
-# 3. Run on an emulator or a phone connected by USB
-flutter run
-
-# 4. Build the installable APK
-flutter build apk --release
+flutter run                    # emulator or USB-connected phone
+flutter build apk --release    # installable APK
 ```
 
-The APK is created at:
+The APK ends up in `build/app/outputs/flutter-apk/app-release.apk`.
 
-```
-build/app/outputs/flutter-apk/app-release.apk
-```
+## Releasing
 
----
+GitHub Actions builds the releases (`.github/workflows/release.yml`), so you don't upload APKs by hand.
 
-## 🚀 Release a new version
-
-Releases are built **automatically** by GitHub Actions (`.github/workflows/release.yml`).
-You never need to upload the APK by hand.
-
-**To publish a new version:**
-
-1. Update `version:` in `pubspec.yaml` (for example `2.1.0+3`).
-2. Commit and push your changes.
-3. Create and push a tag that starts with `v`:
+1. Bump `version:` in `pubspec.yaml` (for example `2.1.0+3`).
+2. Commit and push.
+3. Tag the commit with a name starting with `v` and push the tag:
 
    ```bash
    git tag v2.1
    git push origin v2.1
    ```
 
-4. Wait a few minutes. GitHub builds the app and creates a new release with **MyTasks.apk** attached.
-   The download link at the top of this page always points to the newest release.
+A few minutes later there's a new release with `MyTasks.apk` attached, and the download link above points to it.
 
-**To build a release for a tag that already exists** (for example `v2.0`):
-go to **Actions → Build & Release APK → Run workflow**, type the tag, and click **Run workflow**.
+To build a release for a tag that already exists (say `v2.0`), go to **Actions → Build & Release APK → Run workflow**, enter the tag and run it.
 
----
-
-## 📂 Project structure
+## Project layout
 
 ```
 lib/
-├── main.dart                     # App entry point, holds the theme mode
+├── main.dart                  # entry point, holds the theme mode
 ├── models/
-│   └── task.dart                 # Task data model + categories
+│   └── task.dart              # task model and categories
 ├── theme/
-│   └── app_theme.dart            # Colours, shapes, light & dark themes
+│   └── app_theme.dart         # colours, shapes, light and dark themes
 ├── utils/
-│   └── date_format.dart          # Date helpers
+│   └── date_format.dart       # date helpers
 ├── services/
-│   └── storage_service.dart      # Saves and loads tasks on the phone
+│   └── storage_service.dart   # saves and loads tasks on the phone
 ├── screens/
-│   └── home_screen.dart          # The main task list screen
+│   └── home_screen.dart       # main task list
 └── widgets/
-    ├── task_tile.dart            # One task card in the list
-    ├── task_sheet.dart           # Add / edit pop-up sheet
-    ├── progress_header.dart      # Progress bar at the top
-    └── empty_state.dart          # Messages shown when the list is empty
+    ├── task_tile.dart         # a single task card
+    ├── task_sheet.dart        # add/edit sheet
+    ├── progress_header.dart   # progress bar at the top
+    └── empty_state.dart       # shown when the list is empty
 ```
 
-**Tech:** Flutter & Dart · Material 3 · `shared_preferences` for local storage · no extra state-management library.
+Built with Flutter and Dart, Material 3, and `shared_preferences` for local storage. No state-management library.
 
----
+## Other docs
 
-## 📚 Project documents
-
-| File | What's inside |
-|---|---|
-| [`concept.md`](concept.md) | The idea behind the app |
-| [`design.md`](design.md) | Original v1 design |
-| [`design-v2.md`](design-v2.md) | v2 design system (colours, spacing, components) |
-| [`roadmap.md`](roadmap.md) | Week 1 plan (v1.0) |
-| [`roadmap-week2.md`](roadmap-week2.md) | Week 2 plan (v2.0) |
-| [`AGENTS.md`](AGENTS.md) | Rules for AI coding agents working on this repo |
-| [`INSTALL-V2.md`](INSTALL-V2.md) | How to apply the v2 upgrade |
-
----
-
-<p align="center">Made with Flutter 💙 by <a href="https://github.com/dilshanir">dilshanir</a></p>
+- [concept.md](concept.md): the idea behind the app
+- [design.md](design.md): the original v1 design
+- [design-v2.md](design-v2.md): the v2 design system (colours, spacing, components)
+- [roadmap.md](roadmap.md): week 1 plan (v1.0)
+- [roadmap-week2.md](roadmap-week2.md): week 2 plan (v2.0)
+- [AGENTS.md](AGENTS.md): rules for AI coding agents working on this repo
+- [INSTALL-V2.md](INSTALL-V2.md): how to apply the v2 upgrade
