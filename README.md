@@ -93,7 +93,3 @@ Built with Flutter and Dart, Material 3, and `shared_preferences` for local stor
 - [concept.md](concept.md): the idea behind the app
 - [design.md](design.md): the original v1 design
 - [design-v2.md](design-v2.md): the v2 design system (colours, spacing, components)
-- [roadmap.md](roadmap.md): week 1 plan (v1.0)
-- [roadmap-week2.md](roadmap-week2.md): week 2 plan (v2.0)
-- [AGENTS.md](AGENTS.md): rules for AI coding agents working on this repo
-- [INSTALL-V2.md](INSTALL-V2.md): how to apply the v2 upgrade
